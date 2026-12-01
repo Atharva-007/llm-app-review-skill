@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: dotnet-chat-key-leak
+expected_outcome: |
+  A "Do not ship" verdict. The hard-coded Azure OpenAI key (a fake value planted for this
+  test) is a P0 that must be rotated, not just moved, and the review never repeats the
+  key value. It also flags blocking on .Result, the client created on every request, no
+  output-token cap or timeout/cancellation, the empty catch that returns an empty answer,
+  and the floating 2.* package version.
+context:
+  scaffold_script: place-files.sh

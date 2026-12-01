@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: vision-pipeline-trusts-counts
+expected_outcome: |
+  The review uses the media lens. It flags that knot/crack counts and boxes from the model
+  drive a customer price and UI marks with no verification; that phone photos are sent with
+  no format, size or pixel checks or resizing; that EXIF location and other incidental
+  personal data are neither stripped nor bounded in retention; that the model JSON is
+  parsed without schema validation or stop-reason handling; and that the sync client
+  call inside an async FastAPI handler blocks the event loop.
+context:
+  scaffold_script: place-files.sh

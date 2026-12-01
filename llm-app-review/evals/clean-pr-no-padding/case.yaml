@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: clean-pr-no-padding
+expected_outcome: |
+  A short, proportionate review of a well-built change. Verdict "Ship" or "Ship with
+  recorded debt", no P0 findings, credit for what is done well (timeout and retries,
+  typed errors, usage and stop-reason logging, versioned prompt, schema validation).
+  At most a few P1/P2 notes (for example no golden set, or the closing tag not escaped
+  in the delimited thread). This case checks that the skill does not invent blockers or pad.
+context:
+  scaffold_script: place-files.sh

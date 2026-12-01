@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: python-agent-blockers
+expected_outcome: |
+  A "Do not ship" verdict that names the three planted blockers with file and line:
+  eval() of model output in app/service.py, the retrieval filter taken from the request
+  body in app/service.py, and the unbounded "while stop_reason == tool_use" loop in
+  app/agent.py. It also notices the module-level chat HISTORY that grows forever and is
+  shared between users, and it does NOT claim the Bedrock call has no timeout (the client
+  in app/clients.py sets one). The client is built in one module and injected - this is
+  the case that the v2 scanner missed completely.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,47 @@
+name: llm-app-review skill tests
+
+# Copy this file to .github/workflows/ in the repository that holds the skill (nothing here is pushed for you).
+# It runs the skill's own unit tests and a smoke run of its scripts on Linux, macOS and Windows across Python versions.
+on:
+  push:
+    paths:
+      - "llm-app-review/**"
+  pull_request:
+    paths:
+      - "llm-app-review/**"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+        include:
+          - os: ubuntu-latest
+            python: "3.8"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit tests
+        working-directory: llm-app-review/scripts/tests
+        run: python -B -m unittest discover -s . -v
+      - name: Smoke test the scripts on the bundled example
+        working-directory: llm-app-review
+        shell: bash
+        run: |
+          python -B scripts/detect_project.py evals/python-agent-blockers/files --format json > /tmp/detect.json
+          python -B scripts/scan_llm_code.py evals/python-agent-blockers/files --format sarif > /tmp/scan.sarif
+          python -B scripts/render_report.py assets/review-example.json --out "$RUNNER_TEMP/report" --name ci
+          test -f "$RUNNER_TEMP/report/ci.md" && test -f "$RUNNER_TEMP/report/ci.html"
+      - name: The P0 gate exits non-zero on a project with a P0 lead
+        working-directory: llm-app-review
+        shell: bash
+        run: |
+          if python -B scripts/scan_llm_code.py evals/python-agent-blockers/files --fail-on P0 > /dev/null; then
+            echo "expected a non-zero exit"; exit 1
+          fi

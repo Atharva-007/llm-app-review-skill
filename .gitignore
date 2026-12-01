@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+tmp/
+dist/
+*.skill
+# the acceptance test copies the skill here; it is generated, not stored
+acceptance-test/project/.agents/

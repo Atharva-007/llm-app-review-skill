@@ -1,0 +1,3 @@
+[project]
+name="x"
+dependencies=["anthropic>=0.30","openai","langchain"]
